@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Share2, Check } from 'lucide-react';
 import { fetchProjectBySlug, fetchProjects } from '../services/projectService';
 import CinemaPlayer from '../components/ui/CinemaPlayer';
 import ProjectCard from '../components/ui/ProjectCard';
@@ -11,6 +11,7 @@ export default function ProjectDetailPage() {
   const [project, setProject] = useState(null);
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -26,11 +27,17 @@ export default function ProjectDetailPage() {
     );
   }, [slug]);
 
+  const handleCopyLink = () => {
+    navigator.clipboard?.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-void-950 pt-20">
         <p className="font-mono text-xs uppercase tracking-widest text-silver-400">
-          Loading Reel...
+          Loading Project...
         </p>
       </div>
     );
@@ -53,48 +60,101 @@ export default function ProjectDetailPage() {
     );
   }
 
+  const softwareList = project.software || [
+    'Premiere Pro',
+    'After Effects',
+    'DaVinci Resolve Studio',
+  ];
+
+  const creativeProcess =
+    project.process ||
+    'Developed from initial treatment and rhythm assembly through online compositing, custom typographic motion, and ACEScct color finishing.';
+
   return (
     <article className="min-h-screen bg-void-950 pt-28 pb-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
-        <Link
-          to="/work"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-400 hover:text-titanium-300 transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Archive
-        </Link>
+        {/* Top Navigation & Share */}
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            to="/work"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-400 hover:text-titanium-300 transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Archive
+          </Link>
 
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            className="inline-flex items-center gap-2 border hairline-border bg-void-900 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-silver-300 transition hover:border-titanium-400 hover:text-titanium-300"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-titanium-400" />
+                Link Copied
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3.5 w-3.5" />
+                Share
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Header */}
         <Reveal className="mt-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-titanium-400">
-            {project.client} &mdash; {project.category}
+            {project.category} &mdash; {project.client}
           </p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-silver-50 sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-silver-50 sm:text-5xl lg:text-6xl">
             {project.title}
           </h1>
         </Reveal>
 
-        {/* Custom Cinema Player */}
+        {/* Main Preview */}
         <div className="mt-10">
-          <CinemaPlayer
-            src={project.videoUrl}
-            poster={project.thumbnailUrl}
-            title={project.title}
-          />
+          {project.videoUrl ? (
+            <CinemaPlayer
+              src={project.videoUrl}
+              poster={project.thumbnailUrl}
+              title={project.title}
+            />
+          ) : (
+            <div className="overflow-hidden border hairline-border bg-void-900">
+              <img
+                src={project.thumbnailUrl}
+                alt={project.title}
+                className="w-full object-cover"
+              />
+            </div>
+          )}
         </div>
 
-        {/* Metadata & Synopsis */}
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver-400">
-              Synopsis
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-silver-200">
-              {project.synopsis}
-            </p>
+        {/* Editorial Body + Metadata Sidebar */}
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-3">
+          <div className="lg:col-span-2 space-y-12">
+            <div>
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-silver-400">
+                Description
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-silver-200">
+                {project.synopsis}
+              </p>
+            </div>
+
+            <div className="border-t hairline-border pt-10">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-silver-400">
+                Creative Process
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-silver-300">
+                {creativeProcess}
+              </p>
+            </div>
 
             {project.deliverables && (
-              <div className="mt-10">
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver-400">
+              <div className="border-t hairline-border pt-10">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-silver-400">
                   Deliverables
                 </h3>
                 <div className="mt-4 flex flex-wrap gap-2.5">
@@ -109,19 +169,44 @@ export default function ProjectDetailPage() {
                 </div>
               </div>
             )}
+
+            {/* Additional Stills / Gallery */}
+            {project.gallery && project.gallery.length > 0 && (
+              <div className="border-t hairline-border pt-10">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-silver-400">
+                  Additional Frames
+                </h3>
+                <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  {project.gallery.map((media, idx) => (
+                    <div
+                      key={idx}
+                      className="overflow-hidden border hairline-border bg-void-900"
+                    >
+                      <img
+                        src={media}
+                        alt={`${project.title} frame ${idx + 1}`}
+                        loading="lazy"
+                        className="aspect-video w-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
-          <aside className="space-y-6 border hairline-border bg-void-900 p-6">
+          <aside className="h-fit space-y-6 border hairline-border bg-void-900 p-6">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-silver-600">
                 Role
               </p>
               <p className="mt-1 text-sm text-silver-100">{project.role}</p>
             </div>
+
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-widest text-silver-600">
-                  Year
+                  Creation Date
                 </p>
                 <p className="mt-1 font-mono text-sm text-silver-100">
                   {project.year}
@@ -136,6 +221,23 @@ export default function ProjectDetailPage() {
                 </p>
               </div>
             </div>
+
+            <div className="border-t hairline-border pt-5">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-silver-600">
+                Software Used
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {softwareList.map((sw) => (
+                  <span
+                    key={sw}
+                    className="border hairline-border bg-void-950 px-2.5 py-1 font-mono text-[10px] text-silver-300"
+                  >
+                    {sw}
+                  </span>
+                ))}
+              </div>
+            </div>
+
             {project.credits && (
               <div className="border-t hairline-border pt-5 space-y-3">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-silver-600">
