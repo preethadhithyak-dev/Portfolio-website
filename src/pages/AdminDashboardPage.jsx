@@ -19,6 +19,7 @@ import { STUDIO_POSTERS } from '../data/posters';
 import { STUDIO_WALLPAPERS } from '../data/wallpapers';
 import { isSupabaseConfigured } from '../lib/supabase';
 import MediaUploadManager from '../components/admin/MediaUploadManager';
+import CategoryMediaBrowser from '../components/admin/CategoryMediaBrowser';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -281,7 +282,12 @@ export default function AdminDashboardPage() {
               </div>
             )}
 
-            {activeTab === 'upload' && <MediaUploadManager />}
+            {activeTab === 'upload' && (
+              <>
+                <MediaUploadManager />
+                <CategoryMediaBrowser />
+              </>
+            )}
 
             {activeTab === 'settings' && (
               <div className="border hairline-border bg-void-900 p-8 space-y-6">
