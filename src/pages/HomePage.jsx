@@ -226,6 +226,101 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* About Section Preview */}
+      <section className="gsap-section-reveal border-t hairline-border bg-void-900/40 py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+            {/* Portrait Placeholder */}
+            <Reveal className="lg:col-span-5">
+              <div className="relative aspect-[4/5] w-full overflow-hidden border hairline-border bg-void-850">
+                <img
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80"
+                  alt="Founder and Lead Editor at Deviser Visuals"
+                  loading="lazy"
+                  className="h-full w-full object-cover grayscale contrast-110 transition-all duration-700 hover:grayscale-0"
+                />
+                <div className="cinema-vignette absolute inset-0 pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 border-t hairline-border bg-void-950/90 px-5 py-3.5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-silver-200">
+                    Founder &amp; Lead Editor — Deviser Visuals
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Editorial Bio, Philosophy, Skills & Software */}
+            <div className="lg:col-span-7 lg:pl-8">
+              <Reveal>
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-titanium-400">
+                  About The Editor
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-silver-50 sm:text-4xl text-balance">
+                  A visual storyteller obsessed with{' '}
+                  <span className="font-serif italic font-normal text-silver-200">
+                    rhythm
+                  </span>
+                  , restraint, and cinema.
+                </h2>
+                <p className="mt-5 text-base leading-relaxed text-silver-300/90">
+                  I am an independent film editor, motion graphics artist, and
+                  visual effects specialist. Over the past seven years, I have
+                  partnered with directors, agencies, and cultural brands to
+                  shape raw footage into cohesive, emotionally resonant films.
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-silver-400">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-silver-200 mr-2">
+                    Philosophy:
+                  </span>
+                  Every cut should earn its place. Whether assembling a 90-second
+                  commercial or designing a main title sequence, I treat pacing
+                  as music and negative space as a storytelling tool.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.1}>
+                <div className="mt-8 grid grid-cols-1 gap-6 border-t hairline-border pt-8 sm:grid-cols-2">
+                  <div>
+                    <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-silver-600">
+                      Core Disciplines
+                    </h3>
+                    <ul className="mt-3 space-y-1.5 text-sm text-silver-200">
+                      <li>Narrative &amp; Commercial Editing</li>
+                      <li>Motion Graphics &amp; Title Design</li>
+                      <li>Visual Effects &amp; Compositing</li>
+                      <li>Color Grading &amp; Finishing</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-silver-600">
+                      Software Expertise
+                    </h3>
+                    <ul className="mt-3 space-y-1.5 font-mono text-xs text-silver-300">
+                      <li>Premiere Pro / Avid Media Composer</li>
+                      <li>After Effects / Cinema 4D</li>
+                      <li>DaVinci Resolve Studio</li>
+                      <li>Nuke / Mocha Pro</li>
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.15}>
+                <div className="mt-9">
+                  <Link
+                    to="/studio"
+                    className="inline-flex items-center gap-2 border border-silver-100/20 bg-void-900 px-6 py-3 text-[11px] font-mono uppercase tracking-[0.2em] text-silver-100 transition hover:border-titanium-400 hover:text-titanium-300"
+                  >
+                    Read Full Story
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Capabilities */}
       <section className="border-t hairline-border bg-void-900 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
