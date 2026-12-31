@@ -44,3 +44,23 @@ create policy "Allow public inquiry submissions"
   on public.inquiries
   for insert
   with check (true);
+
+create table if not exists public.media_assets (
+  id uuid primary key default gen_random_uuid(),
+  file_name text not null,
+  file_path text not null,
+  public_url text not null,
+  mime_type text not null,
+  file_size bigint not null,
+  uploaded_by uuid references auth.users(id),
+  created_at timestamptz default now()
+);
+
+alter table public.media_assets enable row level security;
+
+create policy "Authenticated users can manage media_assets"
+  on public.media_assets
+  for all
+  to authenticated
+  using (auth.uid() = uploaded_by)
+  with check (auth.uid() = uploaded_by);
