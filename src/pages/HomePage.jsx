@@ -213,9 +213,14 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2">
             {projects.map((project, idx) => (
-              <ProjectCard key={project.id} project={project} index={idx} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={idx}
+                variant={idx === 0 || idx === 3 ? 'wide' : 'standard'}
+              />
             ))}
           </div>
         </div>
