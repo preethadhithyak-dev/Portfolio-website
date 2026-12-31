@@ -7,6 +7,7 @@ import WorkPage from './pages/WorkPage';
 import VideosPage from './pages/VideosPage';
 import PostersPage from './pages/PostersPage';
 import WallpapersPage from './pages/WallpapersPage';
+import MotionGraphicsPage from './pages/MotionGraphicsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import StudioPage from './pages/StudioPage';
 import ContactPage from './pages/ContactPage';
@@ -36,7 +37,7 @@ export default function App() {
             <Route path="/videos" element={<VideosPage />} />
             <Route path="/posters" element={<PostersPage />} />
             <Route path="/wallpapers" element={<WallpapersPage />} />
-            <Route path="/motion-graphics" element={<WorkPage />} />
+            <Route path="/motion-graphics" element={<MotionGraphicsPage />} />
             <Route path="/work/:slug" element={<ProjectDetailPage />} />
             <Route path="/studio" element={<StudioPage />} />
             <Route path="/contact" element={<ContactPage />} />
