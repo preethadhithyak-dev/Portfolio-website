@@ -143,3 +143,14 @@ export const PROJECT_CATEGORIES = [
   'Visual Storytelling',
   'Color & Finishing',
 ];
+
+export const VIDEO_CATEGORIES = [
+  'All',
+  'Cinematic Edits',
+  'Music Videos',
+  'Character Edits',
+  'Commercial Edits',
+  'VFX',
+  'Short Films',
+  'Other Projects',
+];

@@ -4,6 +4,7 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import WorkPage from './pages/WorkPage';
+import VideosPage from './pages/VideosPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import StudioPage from './pages/StudioPage';
 import ContactPage from './pages/ContactPage';
@@ -30,7 +31,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/work" element={<WorkPage />} />
-            <Route path="/videos" element={<WorkPage />} />
+            <Route path="/videos" element={<VideosPage />} />
             <Route path="/posters" element={<WorkPage />} />
             <Route path="/wallpapers" element={<WorkPage />} />
             <Route path="/motion-graphics" element={<WorkPage />} />
