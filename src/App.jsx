@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import CustomCursor from './components/ui/CustomCursor';
 import HomePage from './pages/HomePage';
 import WorkPage from './pages/WorkPage';
 import VideosPage from './pages/VideosPage';
@@ -34,6 +35,7 @@ export default function App() {
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-40 bg-film-grain opacity-35 mix-blend-overlay"
           />
+          <CustomCursor />
           <Navbar />
           <main className="flex-1">
             <Routes>

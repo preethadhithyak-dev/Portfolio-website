@@ -20,6 +20,7 @@ export default function ProjectCard({ project, index = 0, variant = 'standard' }
     >
       <Link
         to={`/work/${project.slug}`}
+        data-cursor="project"
         className="block focus:outline-none focus-visible:ring-1 focus-visible:ring-titanium-400"
       >
         <div
