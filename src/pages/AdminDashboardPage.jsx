@@ -21,6 +21,7 @@ import { isSupabaseConfigured } from '../lib/supabase';
 import MediaUploadManager from '../components/admin/MediaUploadManager';
 import CategoryMediaBrowser from '../components/admin/CategoryMediaBrowser';
 import ProjectCrudManager from '../components/admin/ProjectCrudManager';
+import ThumbnailManager from '../components/admin/ThumbnailManager';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -291,6 +292,10 @@ export default function AdminDashboardPage() {
             {activeTab === 'upload' && (
               <>
                 <MediaUploadManager />
+                <ThumbnailManager
+                  projects={projects}
+                  setProjects={setProjects}
+                />
                 <CategoryMediaBrowser />
               </>
             )}
