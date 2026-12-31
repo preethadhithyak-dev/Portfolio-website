@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import WorkPage from './pages/WorkPage';
 import VideosPage from './pages/VideosPage';
+import PostersPage from './pages/PostersPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import StudioPage from './pages/StudioPage';
 import ContactPage from './pages/ContactPage';
@@ -32,7 +33,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/work" element={<WorkPage />} />
             <Route path="/videos" element={<VideosPage />} />
-            <Route path="/posters" element={<WorkPage />} />
+            <Route path="/posters" element={<PostersPage />} />
             <Route path="/wallpapers" element={<WorkPage />} />
             <Route path="/motion-graphics" element={<WorkPage />} />
             <Route path="/work/:slug" element={<ProjectDetailPage />} />
