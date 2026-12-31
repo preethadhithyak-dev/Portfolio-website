@@ -20,6 +20,7 @@ import { STUDIO_WALLPAPERS } from '../data/wallpapers';
 import { isSupabaseConfigured } from '../lib/supabase';
 import MediaUploadManager from '../components/admin/MediaUploadManager';
 import CategoryMediaBrowser from '../components/admin/CategoryMediaBrowser';
+import ProjectCrudManager from '../components/admin/ProjectCrudManager';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -193,9 +194,14 @@ export default function AdminDashboardPage() {
               </div>
             )}
 
-            {(activeTab === 'videos' ||
-              activeTab === 'projects' ||
-              activeTab === 'motion') && (
+            {activeTab === 'projects' && (
+              <ProjectCrudManager
+                projects={projects}
+                setProjects={setProjects}
+              />
+            )}
+
+            {(activeTab === 'videos' || activeTab === 'motion') && (
               <div className="border hairline-border bg-void-900">
                 <div className="border-b hairline-border px-6 py-4">
                   <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-silver-200">
