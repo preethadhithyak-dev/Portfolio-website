@@ -118,6 +118,7 @@ export default function VideosPage() {
 
                   <button
                     type="button"
+                    data-cursor="play"
                     onClick={() => setActiveVideo(video)}
                     aria-label={`Play ${video.title}`}
                     className="absolute inset-0 flex items-center justify-center focus:outline-none"

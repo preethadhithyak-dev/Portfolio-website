@@ -155,6 +155,7 @@ export default function HomePage() {
 
               <button
                 type="button"
+                data-cursor="play"
                 onClick={() => setReelOpen(true)}
                 className="inline-flex items-center gap-2.5 border border-silver-100/20 bg-void-900/70 px-6 py-3.5 text-[11px] font-mono uppercase tracking-[0.2em] text-silver-100 transition hover:border-titanium-400 hover:text-titanium-300 focus:outline-none focus-visible:ring-1 focus-visible:ring-titanium-400"
               >
